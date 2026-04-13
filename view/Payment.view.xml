@@ -12,7 +12,7 @@
 							<CustomListItem>
 								<HBox alignItems="Center" alignContent="SpaceBetween" class="sapUiNoMargin" fitContainer="true">
 									<Image class="sapUiNoMargin" src="{globalDataModel>image}" width="50px"></Image>
-									<!--					<VBox alignItems="End" class="sapUiSmallMargin">-->
+									<!--<VBox alignItems="End" class="sapUiSmallMargin">-->
 									<HBox width="150px" class="sapUiMediumMarginBegin">
 										<Text text="{globalDataModel>article}"/>
 									</HBox>
@@ -31,7 +31,7 @@
 									<HBox width="150px" class="sapUiMediumMarginBegin">
 										<ObjectNumber class="sapUiMediumMarginBegin" number="$ { parts:[{path:'globalDataModel>cost'}] }" state="Error"/>
 									</HBox>
-									<core:Icon src="sap-icon://delete" class="size1 sapUiSmallMargin" color="#ff0000" press="onDeleteItem">
+									<core:Icon src="sap-icon://delete" class="size1 sapUiTinyMargin" color="#ff0000" press="onDeleteItem">
 										<core:layoutData>
 											<FlexItemData growFactor="2"/>
 										</core:layoutData>
