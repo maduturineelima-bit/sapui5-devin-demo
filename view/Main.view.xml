@@ -1,0 +1,61 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="com.bobs.BobBazaar.controller.Main"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<OverflowToolbar class="header-bar customToolbar sapUiSizeCompact" height="2.25rem" visible="false">
+		<Label text="{i18n>User}:" class="sapUiSizeCompact fontFamilyarsMaquetteProregular sapUiSmallMarginBegin sapUiTinyMarginEnd1PointRem"/>
+		<Label text="{Header>/Bname}" class="sapUiSizeCompact fontFamilyarsMaquetteProregular"/>
+		<ToolbarSpacer/>
+		<Label text="{i18n>SystemID}:" class="sapUiSizeCompact sapUiTinyMarginEnd1PointRem fontFamilyarsMaquetteProregular"/>
+		<Label text="{path:'Header>/Sysid', formatter:'.formatter.getSystemName'}" class="sapUiSizeCBobBazaarompact fontFamilyarsMaquetteProregular"/>
+		<ToolbarSpacer/>
+		<Select selectedKey="{worklistView>/searchBy}" change="onChange" id="idSearchBy" class="sapUiSizeCompact sapUiTinyMarginEnd" enabled="false">
+			<core:Item key="Telephone" text="{i18n>Telephone}"/>
+			<core:Item key="Email" text="{i18n>Email}"/>
+			<core:Item key="Order Number" text="{i18n>OrderNumber}"/>
+			<core:Item key="Customer Number" text="{i18n>CustomerID}"/>
+			<!--<core:Item key="Delivery Number" text="{i18n>DeliveryNumber}"/>-->
+			<core:Item key="Ticket Number" text="{i18n>TicketNumber}"/>
+		</Select>
+		<SearchField search="_bindView" id="idCustomerInput" liveChange="onSearchLiveChange" enabled="false"
+			placeholder="{i18n>SearchforCustomerprofileby} {i18n>Telephone}" width="22rem" class="sapUiSizeCompact sapUiSmallMarginEnd"
+			value="{worklistView>/searchText}"/>
+	</OverflowToolbar>
+	<OverflowToolbar id="menuToolbar" class="noBorder header navBar sapUiSmallMarginBegin sapUiSizeCompact">
+		<Image class="sapUiNoMargin" id="idLogo" width="{= ${device>/system/desktop} ? '265px' : '130px' }"
+			src="{worklistView>/data/imgPath}/logo.jpg"></Image>
+		<ToolbarSpacer/>
+		<Text class="textForm" text="Manchester - 06042"/>
+		<!--	<Button id="idHome" text="{i18n>TLNHome}" press="goHome" type="Transparent"></Button>
+		<Button id="idCustomers" text="{i18n>TLNCustomers}" press="gotoCustomer" type="Transparent"></Button>
+		<Button id="idOrdersandDeliveries" text="{i18n>TLNOrdersandDeliveries}" press="gotoOrder" type="Transparent"></Button>
+		<Button id="idRoutes" text="{i18n>TLNRoutes}" type="Transparent" iconFirst="false" icon="sap-icon://navigation-down-arrow"
+			press="onOpenRoutes">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>
+		<Button id="idTickets" text="{i18n>TLNTickets}" type="Transparent"></Button>
+		<Button id="idJobAids" text="{i18n>TLNJobAids}" type="Transparent" press="onOpenJobAids"></Button>
+		<Button id="idForms" text="{i18n>TLNForms}" type="Transparent" press="onOpenForms"></Button>
+		<Button id="idProducts" text="{i18n>TLNProducts}" type="Transparent" press="onOpenProducts"></Button>
+		<Button id="idTools" text="{i18n>TLNTools}" class="sapUiIconMenubar" type="Transparent" iconFirst="false"
+			icon="sap-icon://navigation-down-arrow" press="onOpenPopover">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</Button>-->
+		<ToolbarSpacer/>
+		<HBox class="sapUiSmallMarginEnd">
+			<!--<Button type="Emphasized" class="logoutBtn" icon="sap-icon://log" text="Logout" press="logout"/>-->
+			<core:Icon src="sap-icon://log" class="size1 logoutBtn sapUiSmallMargin" color="#d4281c" press="logout">
+				<core:layoutData>
+					<FlexItemData growFactor="2"/>
+				</core:layoutData>
+			</core:Icon>
+			<!--<core:Icon class="sapUiMediumMarginEnd" size="1.5rem" id="idLogout" src="sap-icon://log" color="#d4281c" hoverColor="#F00"-->
+			<!--	tooltip="{i18n>Logout}" press="logout"/>-->
+			<layoutData>
+				<OverflowToolbarLayoutData priority="NeverOverflow"/>
+			</layoutData>
+		</HBox>
+	</OverflowToolbar>
+</mvc:View>

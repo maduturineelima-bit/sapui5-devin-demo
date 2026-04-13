@@ -1,0 +1,9 @@
+{
+	"calTypes": [{
+		"description": "Regular Delivery",
+		"key": "RD"
+	}, {
+		"description": "BOBtastic Morning Delivery",
+		"key": "BWB"
+	}]
+}

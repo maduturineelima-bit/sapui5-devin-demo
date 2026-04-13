@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:fb="sap.ui.comp.filterbar" xmlns:l="sap.ui.layout">
+	<Dialog title="{i18n>EntryCompTitle}" icon="sap-icon://question-mark" state="Information" stretch="false" contentWidth="40%">
+		<VBox class="sapUiSmallMargin">
+			<Text text="{i18n>EntryCompText}" class="zsetTextAreaLineHeight" />
+		</VBox>
+		<buttons>
+			<Button text="{i18n>Yes}" press="onEntryCompDialogYesPress('E0012')"/>
+		<!--</beginButton>-->
+		<!--<endButton>-->
+			<Button text="{i18n>No}" press="onNextDialog1CancelPress"/>
+		</buttons>
+	</Dialog>
+</core:FragmentDefinition>

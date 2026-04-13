@@ -1,0 +1,528 @@
+{
+	"_version": "1.9.0",
+	"sap.app": {
+		"id": "com.bobs.BobBazaar",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"dataSources": {
+			"ZFIO_ORDER_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ORDER_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"annotations": []
+				}
+			},
+			"ZFIO_JOB_AID_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_JOB_AID_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"ZFIO_CUSTOMER_SRV": {
+				"uri": "/sap/opu/odata/SAP/ZFIO_CUSTOMER_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"ZFIO_ASSOCIATE_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ASSOCIATE_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_UTILITIES_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_UTILITIES_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_ROPS_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ROPS_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_ROP_DLV_CANCEL_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ROP_DLV_CANCEL_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_DELIV_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_DELIV_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_DELIVERY_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_DELIVERY_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_ARTICLE_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ARTICLE_SRV",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_CUST_PICKTAKE_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_CUST_PICKTAKE_SRV/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0"
+				}
+			},
+			"ZFIO_ROUTING_SRV": {
+				"uri": "/sap/opu/odata/sap/ZFIO_ROUTING_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"GlobalDataSource": {
+				"uri": "model/globalData.json",
+				"type": "JSON"
+			}
+		},
+		"sourceTemplate": {
+			"id": "servicecatalog.connectivityComponentForManifest",
+			"version": "0.0.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"fullWidth": true,
+		"icons": {
+			"icon": "sap-icon://task",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "com.bobs.BobBazaar.view.App",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.42.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.ui.layout": {},
+				"sap.ui.unified": {},
+				"sap.viz": {
+					"minVersion": ""
+				}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.bobs.BobBazaar.i18n.i18n"
+				}
+			},
+			"ZFIO_ORDER_SRV": {
+				"dataSource": "ZFIO_ORDER_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading",
+						"disableSoftStateHeader": false
+					}
+				}
+			},
+			"ZFIO_ASSOCIATE_SRV": {
+				"dataSource": "ZFIO_ASSOCIATE_SRV",
+				"settings": {
+					"useBatch": false,
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					}
+				}
+			},
+			"customerModel": {
+				"dataSource": "ZFIO_CUSTOMER_SRV",
+				"settings": {
+					"useBatch": false,
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultCountMode": "None"
+				}
+			},
+			"ZFIO_CUSTOMER_SRV": {
+				"dataSource": "ZFIO_CUSTOMER_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultCountMode": "None"
+				}
+			},
+			"ZFIO_UTILITIES_SRV": {
+				"dataSource": "ZFIO_UTILITIES_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultUpdateMethod": "PUT"
+				}
+			},
+			"ZFIO_ROPS_SRV": {
+				"dataSource": "ZFIO_ROPS_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading",
+						"disableSoftStateHeader": false
+					}
+				},
+				"preload": false
+			},
+			"ZFIO_ROP_DLV_CANCEL_SRV": {
+				"dataSource": "ZFIO_ROP_DLV_CANCEL_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					}
+				},
+				"preload": false
+			},
+			"ZFIO_ECC_DELIVERY_SRV": {
+				"dataSource": "ZFIO_DELIV_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					}
+				},
+				"preload": false
+			},
+			"ZFIO_EWM_DELIVERY_SRV": {
+				"dataSource": "ZFIO_DELIVERY_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					}
+				},
+				"preload": false
+			},
+			"takeWithModel": {
+				"dataSource": "ZFIO_CUST_PICKTAKE_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultCountMode": "None"
+				}
+			},
+			"routingModel": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultOperationMode": "",
+					"defaultBindingMode": "",
+					"defaultCountMode": ""
+				},
+				"dataSource": "ZFIO_ROUTING_SRV",
+				"preload": false
+			},
+			"PDFModel": {
+				"dataSource": "ZFIO_JOB_AID_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultCountMode": "None"
+				}
+			},
+			"globalDataModel": {
+				"type": "sap.ui.model.json.JSONModel",
+				"dataSource": "GlobalDataSource"
+			},
+			"ZFIO_ARTICLE_SRV": {
+				"dataSource": "ZFIO_ARTICLE_SRV",
+				"settings": {
+					"metadataUrlParams": {
+						"sap-documentation": "heading"
+					},
+					"defaultCountMode": "None"
+				}
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"viewPath": "com.bobs.BobBazaar.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"bypassed": {
+					"target": [
+						"notFound"
+					]
+				},
+				"transition": "fade",
+				"async": true
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "home",
+					"target": [
+						"home"
+					]
+				},
+				{
+					"pattern": "notFound",
+					"name": "notFound",
+					"target": [
+						"notFound"
+					]
+				},
+				{
+					"name": "SearchCustomer",
+					"pattern": "SearchCustomer/:?Search:",
+					"target": [
+						"TargetSearchCustomer"
+					]
+				},
+				{
+					"name": "CustomerDetails",
+					"pattern": "CustomerDetails/:objectId:",
+					"target": [
+						"TargetCustomerDetails"
+					]
+				},
+				{
+					"name": "Customer",
+					"pattern": "Customer/:objectId:/:backToOrder:",
+					"target": [
+						"TargetCustomer"
+					]
+				},
+				{
+					"name": "SearchOrder",
+					"pattern": "SearchOrder/:?Search:",
+					"target": [
+						"TargetSearchOrder"
+					]
+				},
+				{
+					"name": "OrderDetails",
+					"pattern": "OrderDetails/:objectId:/:allowRefresh:",
+					"target": [
+						"TargetOrderDetails"
+					]
+				},
+				{
+					"name": "CancelOrderDelivery",
+					"pattern": "CancelOrderDelivery/:objectId:/:mode:",
+					"target": [
+						"CancelOrderDelivery"
+					]
+				},
+				{
+					"name": "DeliveryCalendar",
+					"pattern": "DeliveryCalendar/:objectId:/:allowRefresh:/:detailstype:",
+					"target": [
+						"TargetDeliveryCalendar"
+					]
+				},
+				{
+					"name": "CreateOrder",
+					"pattern": "CreateOrder/:?Search:",
+					"target": [
+						"CreateOrder"
+					]
+				},
+				{
+					"name": "ROTypes",
+					"pattern": "ROTypes/:?Search:",
+					"target": [
+						"ROTypes"
+					]
+				},
+				{
+					"name": "ConfirmCRO",
+					"pattern": "ConfirmCRO/:?Search:",
+					"target": [
+						"ConfirmCRO"
+					]
+				},
+				{
+					"name": "CreateRelatedOrder",
+					"pattern": "CreateRelatedOrder/:?Search:",
+					"target": [
+						"CreateRelatedOrder"
+					]
+				},
+				{
+					"name": "SalesReceipt",
+					"pattern": "SalesReceipt",
+					"target": [
+						"SalesReceipt"
+					]
+				},
+				{
+					"name": "CustomerDetailsSection",
+					"pattern": "CustomerDetails/{objectId}/{section}/:?query:",
+					"target": [
+						"TargetCustomerDetails"
+					]
+				},
+				{
+					"name": "PaymentSection",
+					"pattern": "PaymentSection",
+					"target": [
+						"TargetPayment"
+					]
+				}
+			],
+			"targets": {
+				"TargetDeliveryCalendar": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.order",
+					"viewId": "DeliveryCalendar",
+					"viewName": "DeliveryCalendar"
+				},
+				"home": {
+					"viewName": "Home",
+					"viewId": "home"
+				},
+				"notFound": {
+					"viewName": "NotFound",
+					"viewId": "notFound"
+				},
+				"TargetSearchCustomer": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.customer",
+					"viewId": "SearchCustomer",
+					"viewName": "SearchCustomer"
+				},
+				"TargetCustomerDetails": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.customer",
+					"viewId": "CustomerDetails",
+					"viewName": "CustomerDetails"
+				},
+				"TargetCustomer": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.customer",
+					"viewId": "Customer",
+					"viewName": "Customer"
+				},
+				"TargetSearchOrder": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.order",
+					"viewId": "SearchOrder",
+					"viewName": "SearchOrder"
+				},
+				"TargetOrderDetails": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.order",
+					"viewId": "OrderDetails",
+					"viewName": "OrderDetails"
+				},
+				"CancelOrderDelivery": {
+					"viewType": "XML",
+					"transition": "fade",
+					"clearControlAggregation": false,
+					"viewPath": "com.bobs.BobBazaar.view.order",
+					"viewId": "CancelOrderDelivery",
+					"viewName": "CancelOrderDelivery"
+				},
+				"Main": {
+					"viewType": "XML",
+					"viewName": "Main"
+				},
+				"CreateOrder": {
+					"viewType": "XML",
+					"viewPath": "com.bobs.BobBazaar.view.order",
+					"viewName": "CreateOrder"
+				},
+				"ROTypes": {
+					"viewType": "XML",
+					"viewName": "ROTypes",
+					"viewPath": "com.bobs.BobBazaar.view.order.related"
+				},
+				"ConfirmCRO": {
+					"viewType": "XML",
+					"viewName": "ConfirmCRO",
+					"viewPath": "com.bobs.BobBazaar.view.order.related"
+				},
+				"CreateRelatedOrder": {
+					"viewType": "XML",
+					"viewName": "CreateRelatedOrder",
+					"viewPath": "com.bobs.BobBazaar.view.order.related"
+				},
+				"SalesReceipt": {
+					"viewType": "XML",
+					"viewName": "SalesReceipt",
+					"viewPath": "com.bobs.BobBazaar.view.order"
+				},
+				"TargetPayment": {
+					"viewType": "XML",
+					"viewName": "Payment",
+					"viewPath": "com.bobs.BobBazaar.view"
+				}
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		}
+	},
+	"sap.platform.hcp": {
+		"uri": "",
+		"_version": "1.1.0"
+	},
+	"sap.platform.abap": {
+		"uri": "/sap/bc/ui5_ui5/sap/zbobscca",
+		"_version": "1.1.0"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"ChangeLog": [{
+		"column": "HeaderItem",
+		"columnText": "HEADER",
+		"columnType": "Text"
+	},{
+		"column": "ActionTaken",
+		"columnText": "ACTION TAKEN",
+		"columnType": "Text"
+	},{
+		"column": "Username",
+		"columnText": "BY",
+		"columnType": "Text"
+	},{
+		"column": "Udate",
+		"columnText": "DATE",
+		"columnType": "Text"
+	},{
+		"column": "Utime",
+		"columnText": "TIME",
+		"columnType": "Text"
+	},{
+		"column": "FOld",
+		"columnText": "OLD VALUE",
+		"columnType": "Text"
+	},{
+		"column": "FNew",
+		"columnText": "NEW VALUE",
+		"columnType": "Text"
+	}]
+}

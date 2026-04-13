@@ -1,0 +1,400 @@
+{
+    "resources": [
+        {
+            "name": "Component-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "controller/App-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/App.controller.js"
+        },
+        {
+            "name": "controller/BaseController-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/BaseController.js"
+        },
+        {
+            "name": "controller/ErrorHandler-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/ErrorHandler.js"
+        },
+        {
+            "name": "controller/Home-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Home.controller.js"
+        },
+        {
+            "name": "controller/Main-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Main.controller.js"
+        },
+        {
+            "name": "controller/NotFound-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/NotFound.controller.js"
+        },
+        {
+            "name": "controller/Object-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/Object.controller.js"
+        },
+        {
+            "name": "controller/customer/Customer-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/customer/Customer.controller.js"
+        },
+        {
+            "name": "controller/customer/CustomerDetails-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/customer/CustomerDetails.controller.js"
+        },
+        {
+            "name": "controller/customer/SearchCustomer-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/customer/SearchCustomer.controller.js"
+        },
+        {
+            "name": "controller/order/CancelOrderDelivery-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/CancelOrderDelivery.controller.js"
+        },
+        {
+            "name": "controller/order/CreateOrder-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/CreateOrder.controller.js"
+        },
+        {
+            "name": "controller/order/OrderBaseController-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/OrderBaseController.js"
+        },
+        {
+            "name": "controller/order/OrderDetails-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/OrderDetails.controller.js"
+        },
+        {
+            "name": "controller/order/SalesReceipt-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/SalesReceipt.controller.js"
+        },
+        {
+            "name": "controller/order/SearchOrder-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/SearchOrder.controller.js"
+        },
+        {
+            "name": "controller/order/related/ConfirmCRO-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/related/ConfirmCRO.controller.js"
+        },
+        {
+            "name": "controller/order/related/CreateRelatedOrder-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/related/CreateRelatedOrder.controller.js"
+        },
+        {
+            "name": "controller/order/related/ROTypes-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "controller/order/related/ROTypes.controller.js"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebone.eot"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebone.svg"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebone.ttf"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebone.woff"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebtwo-bold.eot"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebtwo-bold.svg"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebtwo-bold.ttf"
+        },
+        {
+            "name": "css/fonts/arsmaquettewebtwo-bold.woff"
+        },
+        {
+            "name": "css/style-dbg.css",
+            "isDebug": true
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": "di.code-validation.core_issues.json"
+        },
+        {
+            "name": "extended_runnable_file.html"
+        },
+        {
+            "name": "fragments/AddArticle.fragment.xml"
+        },
+        {
+            "name": "fragments/Block.fragment.xml"
+        },
+        {
+            "name": "fragments/CancelItem.fragment.xml"
+        },
+        {
+            "name": "fragments/ChangeCustomer.fragment.xml"
+        },
+        {
+            "name": "fragments/CityDD.fragment.xml"
+        },
+        {
+            "name": "fragments/CoveragePlanPopover.fragment.xml"
+        },
+        {
+            "name": "fragments/CreateCustomer.fragment.xml"
+        },
+        {
+            "name": "fragments/ItemDel.fragment.xml"
+        },
+        {
+            "name": "fragments/JobAid.fragment.xml"
+        },
+        {
+            "name": "fragments/OrderHeader.fragment.xml"
+        },
+        {
+            "name": "fragments/PriceOverrideHeader.fragment.xml"
+        },
+        {
+            "name": "fragments/PriceOverrideItem.fragment.xml"
+        },
+        {
+            "name": "fragments/PriceOverrideLogin.fragment.xml"
+        },
+        {
+            "name": "fragments/ROPPriceOverrideHeader.fragment.xml"
+        },
+        {
+            "name": "fragments/ROPPriceOverrideItem.fragment.xml"
+        },
+        {
+            "name": "fragments/RoutesPopover.fragment.xml"
+        },
+        {
+            "name": "fragments/SalesReceipt.fragment.xml"
+        },
+        {
+            "name": "fragments/Schedule.fragment.xml"
+        },
+        {
+            "name": "fragments/Store.fragment.xml"
+        },
+        {
+            "name": "fragments/ToolsPopover.fragment.xml"
+        },
+        {
+            "name": "fragments/ValueHelpDCList.fragment.xml"
+        },
+        {
+            "name": "fragments/ValueHelpItemCategory.fragment.xml"
+        },
+        {
+            "name": "fragments/ValueHelpShippingPoint.fragment.xml"
+        },
+        {
+            "name": "fragments/ValueHelpShippingPointH.fragment.xml"
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "i18n/i18n_en_US.properties",
+            "raw": "i18n/i18n.properties",
+            "locale": "_en_US"
+        },
+        {
+            "name": "images/11.png"
+        },
+        {
+            "name": "images/12.png"
+        },
+        {
+            "name": "images/13.png"
+        },
+        {
+            "name": "images/14.png"
+        },
+        {
+            "name": "images/CCAJobAid.pdf"
+        },
+        {
+            "name": "images/Reflexis.png"
+        },
+        {
+            "name": "images/bobs.png"
+        },
+        {
+            "name": "images/cancel.png"
+        },
+        {
+            "name": "images/cust.png"
+        },
+        {
+            "name": "images/hand.png"
+        },
+        {
+            "name": "images/hline.png"
+        },
+        {
+            "name": "images/image_icon.png"
+        },
+        {
+            "name": "images/logo.png"
+        },
+        {
+            "name": "images/logo.svg"
+        },
+        {
+            "name": "images/order.png"
+        },
+        {
+            "name": "images/pickup.png"
+        },
+        {
+            "name": "images/reflexis.png"
+        },
+        {
+            "name": "images/zendesk.png"
+        },
+        {
+            "name": "index.html"
+        },
+        {
+            "name": "manifest-bundle.zip"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "model/formatter-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/formatter.js"
+        },
+        {
+            "name": "model/models-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "sap-ui-cachebuster-info.json"
+        },
+        {
+            "name": "view/App.view.xml"
+        },
+        {
+            "name": "view/Home.view.xml"
+        },
+        {
+            "name": "view/Main.view.xml"
+        },
+        {
+            "name": "view/NotFound.view.xml"
+        },
+        {
+            "name": "view/Object.view.xml"
+        },
+        {
+            "name": "view/ObjectNotFound.view.xml"
+        },
+        {
+            "name": "view/customer/Customer.view.xml"
+        },
+        {
+            "name": "view/customer/CustomerDetails.view.xml"
+        },
+        {
+            "name": "view/customer/SearchCustomer.view.xml"
+        },
+        {
+            "name": "view/order/CancelOrderDelivery.view.xml"
+        },
+        {
+            "name": "view/order/CreateOrder.view.xml"
+        },
+        {
+            "name": "view/order/OrderDetails.view.xml"
+        },
+        {
+            "name": "view/order/SalesReceipt.view.xml"
+        },
+        {
+            "name": "view/order/SearchOrder.view.xml"
+        },
+        {
+            "name": "view/order/related/ConfirmCRO.view.xml"
+        },
+        {
+            "name": "view/order/related/CreateRelatedOrder.view.xml"
+        },
+        {
+            "name": "view/order/related/ROTypes.view.xml"
+        }
+    ]
+}

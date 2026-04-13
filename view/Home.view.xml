@@ -1,0 +1,86 @@
+<mvc:View controllerName="com.bobs.BobBazaar.controller.Home" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" displayBlock="true"
+	xmlns:l="sap.ui.layout" xmlns="sap.m" xmlns:tnt="sap.tnt" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:grtbl="sap.ui.table"
+	xmlns:f="sap.f" xmlns:card="sap.f.cards">
+	<Page showHeader="false" class="bgclass sapUiNoMarginTop" enableScrolling="false">
+		<mvc:XMLView viewName="com.bobs.BobBazaar.view.Main"/>
+		<ScrollContainer width="100%" height="81%" horizontal="false" vertical="true" focusable="false">
+			<VBox class="sapUiSmallMarginBeginEnd sapUiNoMarginBottom quick-news-area">
+				<HBox class="quick-news-heading">
+					<Title text="We are changing  the furniture game" class="quick-news"></Title>
+				</HBox>
+				<Input id="OrderPickupId" submit="onOrderPickupSubmit" placeholder="Please scan the items" width="30rem" class="fieldInput"/>
+			</VBox>
+			<HBox justifyContent="SpaceBetween">
+				<VBox width="60%" class="sapUiLargeMarginBegin">
+					<Button text="Connect to customer" class="redBoBsButton hideButton sapUiTinyMarginEnd"/>
+					<List items="{ path: 'globalDataModel>/List' }" noDataText="Cart is empty" visible="{= ${globalDataModel>/List}.length > 0 ? true: false}">
+						<CustomListItem>
+							<!--<HBox>
+								<core:Icon size="2rem" src="sap-icon://attachment-photo" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>
+								<VBox class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+									<Link text="{Name}" target="{ProductPicUrl}" press="handlePress"/>
+									<Label text="{ProductId}"/>
+								</VBox>
+							</HBox>-->
+							<HBox alignItems="Center" alignContent="SpaceBetween" class="sapUiNoMargin" fitContainer="true">
+								<Image class="sapUiNoMargin" src="{globalDataModel>image}" width="50px"></Image>
+			<!--					<VBox alignItems="End" class="sapUiSmallMargin">-->
+										<HBox width="150px" class="sapUiMediumMarginBegin">
+									<Text text="{globalDataModel>article}" />
+									</HBox>
+									<HBox width="500px" class="sapUiMediumMarginBegin">
+									<Text text="{globalDataModel>title}" />
+									</HBox>
+									<ComboBox width="35%" class="sapUiMediumMarginBegin selOrdComb" selectedKey="{globalDataModel>quantity}" change="onQuantityChange">
+										<core:Item key="1" text="1"/>
+										<core:Item key="2" text="2"/>
+										<core:Item key="3" text="3"/>
+										<core:Item key="4" text="4"/>
+										<core:Item key="5" text="5"/>
+										<core:Item key="6" text="6"/>
+										<core:Item key="7" text="7"/>
+									</ComboBox>
+									<HBox width="150px" class="sapUiMediumMarginBegin">
+									<ObjectNumber class="sapUiMediumMarginBegin" number="$ { parts:[{path:'globalDataModel>cost'}] }" state="Error"/>
+									</HBox>
+									<core:Icon src="sap-icon://delete" class="size1 sapUiSmallMargin" color="#ff0000" press="onDeleteItem">
+										<core:layoutData>
+											<FlexItemData growFactor="2"/>
+										</core:layoutData>
+									</core:Icon>
+					<!--			</VBox>-->
+							</HBox>
+						</CustomListItem>
+					</List>
+				</VBox>
+				<VBox class="sapUiLargeMarginBegin sapUiMediumMarginEnd boxCalc" width="32.5%" visible="{= ${globalDataModel>/List}.length > 0 ? true: false}">
+					<f:Card>
+						<f:header>
+							<card:Header title="Item count ({= ${globalDataModel>/List}.length})" iconSrc="sap-icon://simulate" class="count"/>
+						</f:header>
+						<f:content>
+							<VBox height="145px" class="sapUiSmallMargin" justifyContent="SpaceBetween">
+								<HBox justifyContent="SpaceBetween">
+									<Label text="Subtotal"/>
+									<ObjectNumber number="$ {path :'globalDataModel>/List',formatter:'.handleSubTotal'}"/>
+								</HBox>
+								<HBox justifyContent="SpaceBetween">
+									<Label text="Tax"/>
+									<ObjectNumber number="$ {path :'globalDataModel>/List',formatter:'.handleTaxTotal'}"/>
+								</HBox>
+								<HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+									<Label text="Total"/>
+									<ObjectNumber number="$ {path :'globalDataModel>/List',formatter:'.handleTotal'}" state="Error"/>
+								</HBox>
+								<HBox justifyContent="SpaceAround" fitContainer="true">
+									<Button width="120%" text="Proceed To Checkout" press="onPrceedToCheckOut" type="Emphasized" class="sapUiSmallMargin sapUiSmallMarginEnd"
+									enabled="{= ${globalDataModel>/List}.length > 0 ? true: false}"/>
+								</HBox>
+							</VBox>
+						</f:content>
+					</f:Card>
+				</VBox>
+			</HBox>
+		</ScrollContainer>
+	</Page>
+</mvc:View>

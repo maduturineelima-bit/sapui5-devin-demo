@@ -1,0 +1,547 @@
+<mvc:View controllerName="com.bobs.BobBazaar.controller.Payment" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m"
+	xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt">
+	<Page id="checkoutPage" showHeader="true" class="sapUiContentPadding bgclass cart-page-cntr" floatingFooter="true"
+		busy="{CheckOutView>/busy}" title="Checkout items" titleLevel="H2" navButtonPress="onCancelPress" showNavButton="true">
+		<!--<ScrollContainer id="ScrollContainer" height="{CheckOutView>/ScrollContainerHight}">-->
+		<!--height="200%"-->
+		<VBox class="sapUiContentPadding bgclass" height="80%">
+			<Panel expandable="true" headerText="Order Summary" width="auto" class="sapUiResponsiveMargin" expanded="false">
+				<content>
+					<VBox width="70%" class="sapUiLargeMarginBegin">
+						<List items="{ path: 'globalDataModel>/List' }" noDataText="Cart is empty">
+							<CustomListItem>
+								<HBox alignItems="Center" alignContent="SpaceBetween" class="sapUiNoMargin" fitContainer="true">
+									<Image class="sapUiNoMargin" src="{globalDataModel>image}" width="50px"></Image>
+									<!--					<VBox alignItems="End" class="sapUiSmallMargin">-->
+									<HBox width="150px" class="sapUiMediumMarginBegin">
+										<Text text="{globalDataModel>article}"/>
+									</HBox>
+									<HBox width="500px" class="sapUiMediumMarginBegin">
+										<Text text="{globalDataModel>title}"/>
+									</HBox>
+									<Select width="35%" class="sapUiMediumMarginBegin" selectedKey="{globalDataModel>quantity}" enabled="false">
+										<core:Item key="1" text="1"/>
+										<core:Item key="2" text="2"/>
+										<core:Item key="3" text="3"/>
+										<core:Item key="4" text="4"/>
+										<core:Item key="5" text="5"/>
+										<core:Item key="6" text="6"/>
+										<core:Item key="7" text="7"/>
+									</Select>
+									<HBox width="150px" class="sapUiMediumMarginBegin">
+										<ObjectNumber class="sapUiMediumMarginBegin" number="$ { parts:[{path:'globalDataModel>cost'}] }" state="Error"/>
+									</HBox>
+									<core:Icon src="sap-icon://delete" class="size1 sapUiSmallMargin" color="#ff0000" press="onDeleteItem">
+										<core:layoutData>
+											<FlexItemData growFactor="2"/>
+										</core:layoutData>
+									</core:Icon>
+									<!--			</VBox>-->
+								</HBox>
+							</CustomListItem>
+						</List>
+					</VBox>
+				</content>
+			</Panel>
+			<HBox>
+				<Panel expandable="true" headerText="Payment options" class="sapUiResponsiveMargin" expanded="true" width="66rem">
+					<content>
+						<Panel expandable="true" headerText="Credit card" class="sapUiResponsiveMargin" expanded="false" width="auto">
+							<content>
+								<VBox class="sapUiMediumMargin onesolidblkbrdr">
+									<HBox>
+										<Button width="180px" text="Keypad" class="redBoBsButton hideButton sapUiTinyMarginEnd" press="IngenicoDevice"/>
+										<HBox wrap="Wrap" visible="true">
+											<Button width="160px" text="Activate Bolt" class="redBoBsButton" press="ConnectBoltSet"/>
+											<Button width="160px" text="Manual Bolt" class="sapUiTinyMarginBegin redBorderButton sapUiTinyMarginEnd" press="manualConnectBoltSet"/>
+											<Button width="160px" text="Deactivate Bolt" class="redBorderButton" press="disconnectBoltSet"/>
+										</HBox>
+									</HBox>
+								</VBox>
+							</content>
+						</Panel>
+						<Panel expandable="true" headerText="Check" class="sapUiResponsiveMargin" expanded="true" width="auto">
+							<content>
+								<VBox fitContainer="true" justifyContent="Center" alignItems="Center" alignContent="Center" visible="true" class="onesolidblkbrdr">
+									<HBox>
+										<VBox class="sapUiSmallMargin">
+											<Label text="Check Type"/>
+											<HBox class="sapUiSmallMarginTop">
+												<Text text="eCheck"/>
+											</HBox>
+										</VBox>
+										<VBox class="sapUiSmallMargin">
+											<Label text="Amount"/>
+											<HBox>
+												<Input value="$ {path :'globalDataModel>/List',formatter:'.handleTotal'}" enabled="false"></Input>
+												<Button class="sapUiSmallMarginBegin redBoBsButton" width="8rem" text="Apply Full" press="onApplyFull"/>
+											</HBox>
+										</VBox>
+									</HBox>
+								</VBox>
+							</content>
+						</Panel>
+					</content>
+				</Panel>
+				<VBox width="40%">
+					<VBox class="onesolidblkbrdr sapUiSmallMargin">
+						<HBox class="sapUiSmallMargin" alignItems="Start" justifyContent="SpaceBetween">
+							<Text text="Order Total:" class="boldFont"></Text>
+							<Text text="$ {path :'globalDataModel>/List',formatter:'.handleSubTotal'}"></Text>
+						</HBox>
+						<HBox class="sapUiSmallMargin" alignItems="Start" justifyContent="SpaceBetween">
+							<Text text="Tax:" class="boldFont"></Text>
+							<!--SR 155235 -ROP enhancements added '-' and redText class - chornigold - 4/5/2023 -->
+							<Text text="$ {path :'globalDataModel>/List',formatter:'.handleTaxTotal'}"></Text>
+						</HBox>
+						<HBox class="sapUiSmallMargin" alignItems="Start" justifyContent="SpaceBetween">
+							<Text text="Applied:" class="boldFont"></Text>
+							<!--SR 155235 -ROP enhancements added '-' and redText class - chornigold - 4/5/2023 -->
+							<Text text="$ {parts: [{ path:'globalDataModel>/List'},{ path:'globalDataModel>/paidFull'}],formatter:'.handleAppliedTotal'}"></Text>
+						</HBox>
+						<HBox class="sapUiSmallMargin bordertop" alignItems="Start" justifyContent="SpaceBetween">
+							<Text text="Balance Due:" class="boldFont"></Text>
+							<Text text="$ {parts: [{ path:'globalDataModel>/List'},{ path:'globalDataModel>/paidFull'}],formatter:'.handleTotal'}"></Text>
+						</HBox>
+					</VBox>
+						</VBox>
+				</HBox>
+				<IconTabBar id="idIconTabBar" expandable="false" select="handleIconTabBarSelect" selectedKey="check"
+					class="checkoutTab sapUiResponsiveContentPadding checkoutTabWizard" visible="false">
+					<items>
+						<IconTabFilter enabled="true" icon="sap-icon://payment-approval" text="Payment" key="Payment">
+							<HBox>
+								<VBox width="60%">
+									<IconTabBar id="PaymentIconTab" class="payment-tab" expandable="false" select="handlePaymentSubTabSelect">
+										<items>
+											<IconTabFilter text="Credit Card" key="CC"
+												visible="{= (${Payments>/CC} &amp;&amp; ${CheckOutView>/Order/HdrEditFlags/results/0/AffirmAuth} !== 'X') ? true : false}">
+												<!--visible="{Payments>/CC}"-->
+												<VBox fitContainer="true" visible="{Payments>/CC}" justifyContent="Center" alignItems="Center" alignContent="Center">
+													<!--<VBox id="idBoltButton" class="sapUiSmallMargin">-->
+													<!--	<HBox >-->
+													<!--		<Button width="180px" id="aBolt" text="Activate Bolt" class="redBoBsButton" press="ConnectBoltSet"/>-->
+													<!--		<Button width="180px" id="mBolt" text="Manual Bolt" class="sapUiTinyMarginBegin redBorderButton" press="manualConnectBoltSet"/>-->
+													<!--		<Button width="180px" id="dBolt" text="Deactivate Bolt" class="redBorderButton sapUiTinyMarginBegin" press="disconnectBoltSet"/>-->
+													<!--	</HBox>-->
+													<!--</VBox>-->
+													<!--vijay code start for injenico device-->
+													<!--SR 89023 - 6/2/2021 - chornigold - Enable Previous Card payments-->
+													<VBox id="PreviousPaymentsLanding" justifyContent="Center" class="sapUiLargeMarginTop centerAlign" width="100%" visible="false">
+														<Label text="You can use a new card" class="boldText"/>
+														<Button text="Use New Card" class="redBoBsButton sapUiTinyMarginTop" width="200px" press="useNewCardPress"/>
+														<Label text="Or reuse a previous card" class="boldText sapUiLargeMarginTop"/>
+														<Button text="Use Previous Card" class="redBorderButton sapUiTinyMarginTop" press="usePreviousCardPress" width="200px"/>
+													</VBox>
+													<!--SR 89023 end-->
+													<VBox class="sapUiMediumMargin">
+														<HBox>
+															<Button width="180px" id="idIngenicoDeviceButton" text="Keypad" class="redBoBsButton hideButton sapUiTinyMarginEnd" press="IngenicoDevice"/>
+															<HBox id="idBoltButton" wrap="Wrap" visible="false">
+																<Button width="160px" id="aBolt" text="Activate Bolt" class="redBoBsButton" press="ConnectBoltSet"/>
+																<Button width="160px" id="mBolt" text="Manual Bolt" class="sapUiTinyMarginBegin redBorderButton sapUiTinyMarginEnd"
+																	press="manualConnectBoltSet"/>
+																<Button width="160px" id="dBolt" text="Deactivate Bolt" class="redBorderButton" press="disconnectBoltSet"/>
+															</HBox>
+														</HBox>
+													</VBox>
+													<!--vijay code end for injenico device-->
+													<VBox id="idBoltData" visible="false" class="sapUiSmallMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center">
+														<HBox width="100%" wrap="Wrap">
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Card Type"/>
+																<HBox>
+																	<Image src="{Payments>/BoltData/cardimg}" class="sapUiTinyMarginEnd"></Image>
+																	<Text class="sapUiSmallMarginTop" text="{Payments>/BoltData/Ccins}" width="8rem"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Card Number"/>
+																<Text class="sapUiSmallMarginTop" text="{Payments>/BoltData/Ccnum}" width="10rem"/>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Exp. Date"/>
+																<Text width="9rem" id="iddatbi" class="sapUiSmallMarginTop"
+																	text="{path:'Payments>/BoltData/Datbi', type:'sap.ui.model.type.Date', formatOptions: { pattern: 'MM/dd/yyyy' , UTC: true}}"/>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Amount"/>
+																<HBox class="sapUiTinyMarginTop">
+																	<Input id="idBoltAmount" width="8rem" value="{CheckOutView>/CCValue}"/>
+																	<!--<Button press="cancelPaymentBolt" text="Cancel" class="sapUiTinyMarginBegin" width="7rem"/>-->
+																</HBox>
+															</VBox>
+														</HBox>
+														<HBox class="centerAlign" justifyContent="Center">
+															<Button press="addPaymentBolt" class="redBoBsButton sapUiTinyMarginBegin" text="Apply" width="6rem"/>
+															<Button press="onApplyFull" text="Apply Full" class="redBoBsButton sapUiTinyMarginBegin" width="7rem"/>
+															<Button press="clearCreditCard" text="Clear" class="redBorderButton sapUiTinyMarginBegin" width="6rem"/>
+														</HBox>
+													</VBox>
+													<VBox id="idBoltInput" class="sapUiLargeMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center" visible="false">
+														<!--<Label text="Bolt Device"/>-->
+														<HBox class="sapUiMediumMarginBottom">
+															<!--<Input id="idCCBoltDevice" editable="{Payments>/CCBoltDeviceEdit}" value="{Payments>/CCBoltDevice}"></Input>-->
+															<!--code commented by vijay 31-08-2019-->
+															<!--<Select id="idCCBoltDevice" items="{CheckOutView>/BoltdevSrhSet}" class="customDrpdwn" selectedKey="{Payments>/CCBoltDevice}"-->
+															<!--	enabled="{Payments>/CCBoltDeviceEdit}" forceSelection="false">-->
+															<!--	<core:Item key="{CheckOutView>StoreRef}" text="{CheckOutView>StoreRef}"/>-->
+															<!--</Select>-->
+															<!--code commented by vijay 31-08-2019-->
+															<!--new code start here 31-08-2019-->
+															<!--SR 184013 - Store Selection for Credit Card MOP - chornigold - 7/27/2023-->
+															<VBox>
+																<Text text="Bolt Device:" class="sapUiSmallMarginTop"/>
+																<Text id="boltStore" class="sapUiSmallMarginTop"/>
+															</VBox>
+															<Link enabled="{Payments>/CCBoltDeviceEdit}" text="{Payments>/CCBoltDevice}" class="customLink" emphasized="true"
+																press="openBoltDeviceDialog"/>
+															<core:Icon src="sap-icon://arrow-down" press="openBoltDeviceDialog" class="customLinkIcon" color="#d4281c"/>
+															<!--new code end here 31-08-2019-->
+															<!--<Button visible="{= ${Payments>/CCBoltDeviceEdit} ? false : true}" press="editBoltDevice" class="sapUiSmallMarginBegin" width="3rem"-->
+															<!--	icon="sap-icon://edit" />-->
+															<core:Icon visible="false" class="sapUiSmallMarginBegin roundButton" press="editBoltDevice" color="#FFF" src="sap-icon://edit"/>
+															<Button visible="true" class="sapUiSmallMarginBegin redBoBsButton" press="setBoltDeviceSet" width="8rem" text="Update"/>
+														</HBox>
+														<!--SR 89023 - enable previous payments - chornigold - 6/2/2021-->
+														<Button width="200px" id="previousPaymentsButton" text="Use Previous Card" class="redBorderButton sapUiLargeMarginTop"
+															press="usePreviousCardPress"/>
+													</VBox>
+													<!--vijay code for ingenico device-->
+													<VBox id="idIngenicoDevice" class="sapUiSmallMarginTop" visible="false" fitContainer="true" justifyContent="Center" alignItems="Center"
+														alignContent="Center">
+														<HBox width="100%">
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Card Number "/>
+																<HBox>
+																	<Input id="idCardNumber" type="Number" width="15rem" change="ValidateCreditCardNumber"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginBeginEnd" width="12rem">
+																<Label text="Card Type"/>
+																<HBox>
+																	<Text class="sapUiTinyMarginTop customHeaderLabel" text="{NewCard>/Cctype}"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginBeginEnd" width="10rem">
+																<Label text="Exp. Date"/>
+																<HBox>
+																	<!--SR 169431- remove default expiration date - chornigold - 2/1/2023-->
+																	<Input placeholder="MM/yyyy" id="idExpDate" maxLength="7" change="validateExpDate"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Amount"/>
+																<HBox>
+																	<Input id="idIngenicoDeviceAmount" width="8rem" change="formar2DecimalFloat"/>
+																</HBox>
+															</VBox>
+														</HBox>
+														<HBox class="sapUiSmallMarginTop">
+															<Button press="addPaymentIngenicoDevice" class="sapUiTinyMarginBegin" type="Emphasized" text="Apply" width="6rem"/>
+															<Button press="donePaymentIngenicoDevice" text="Done" class="redBorderButton sapUiTinyMarginBegin" width="7rem"/>
+														</HBox>
+													</VBox>
+													<!--SR 89023 - enable previous payments - chornigold - 6/2/2021-->
+													<VBox id="previousCCPayments" class="sapUiSmallMarginTop" visible="false" fitContainer="true" justifyContent="Center" alignItems="Center">
+														<HBox width="100%">
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Card Number"/>
+																<HBox>
+																	<Select id="pCCSelect" width="15rem" change="ValidateCreditCardNumber" items="{CheckOutView>/oldPaymentLimits}" forceSelection="false"
+																		showSecondaryValues="true">
+																		<!--<core:Item key="{CheckOutView>cardNumber}" text="{CheckOutView>cardNumber}"/>-->
+																		<core:ListItem key="{CheckOutView>cardNumber}" text="{CheckOutView>cardNumber}"
+																			additionalText="{CheckOutView>cardType} {CheckOutView>expiration}"/>
+																	</Select>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginBeginEnd" width="12rem">
+																<Label text="Card Type"/>
+																<HBox>
+																	<Text class="sapUiTinyMarginTop customHeaderLabel" text="{NewCard>/Cctype}"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginBeginEnd" width="10rem">
+																<Label text="Exp. Date"/>
+																<HBox>
+																	<Input placeholder="MM/yyyy" id="pCCExpiration" maxLength="7" change="validateExpDate"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text="Amount"/>
+																<HBox>
+																	<Input id="pCCAmount" width="8rem" change="formar2DecimalFloat"/>
+																</HBox>
+															</VBox>
+															<VBox class="sapUiTinyMarginEnd">
+																<Label text=""/>
+																<HBox>
+																	<Button press="previousCardApply" class="sapUiTinyMarginBegin" type="Emphasized" text="Apply" width="6rem"/>
+																</HBox>
+															</VBox>
+														</HBox>
+														<HBox class="sapUiLargeMarginTop">
+															<Button press="useNewCardPress" id="newPaymentsButton" text="Use New Card" class="redBorderButton sapUiLargeMarginTop" width="200px"/>
+														</HBox>
+													</VBox>
+													<!--SR 89023 end-->
+												</VBox>
+											</IconTabFilter>
+											<!--visible="{Payments>/CS}" -->
+											<IconTabFilter text="Cash" key="cash" visible="false">
+												<VBox fitContainer="true" justifyContent="Center" alignItems="Center" alignContent="Center" visible="{Payments>/CS}">
+													<HBox width="100%" class="borderHBox sapUiSmallMargin">
+														<VBox class="sapUiSmallMarginBeginEnd sapUiTinyMarginTop" width="100%">
+															<HBox width="100%">
+																<HBox width="50%" class="rightAlign">
+																	<Text text="Amount Paid by Customer: " class="sapUiTinyMarginTop"/>
+																</HBox>
+																<HBox width="50%" class="leftAlign">
+																	<Input id="cashAmount" value="{Payments>/CashAmountPaidbyCustomer}" width="300px" class="sapUiTinyMarginBegin" textAlign="End"
+																		change="setReturnCash"/>
+																</HBox>
+															</HBox>
+															<HBox width="100%">
+																<HBox width="50%" class="rightAlign">
+																	<Text text="Amount Applied to Order: " class="sapUiTinyMarginTop"/>
+																</HBox>
+																<VBox width="50%" class="leftAlign">
+																	<Input id="retAmount" value="{Payments>/CashAmountAppliedtoOrder}" width="300px" class="sapUiTinyMarginBegin" textAlign="End"
+																		change="setReturnCash"/>
+																	<Button class="sapUiTinyMarginBegin redBoBsButton" press="addCashPayment" text="Apply" width="6rem"/>
+																</VBox>
+															</HBox>
+															<HBox width="100%" class="bordertop sapUiSmallMarginTop">
+																<HBox width="50%" class="rightAlign sapUiSmallMarginTop sapUiSmallMarginBotton">
+																	<Text text="Cash Returned to Customer:" class="boldText"/>
+																</HBox>
+																<HBox width="50%" class="leftAlign sapUiSmallMarginTop sapUiSmallMarginBotton">
+																	<Text text="$ {Payments>/CashReturnedtoCustomer}" width="300px" textAlign="End" class="boldText"/>
+																</HBox>
+															</HBox>
+														</VBox>
+													</HBox>
+												</VBox>
+											</IconTabFilter>
+											<!--visible="{Payments>/CK}" -->
+											<IconTabFilter text="Check" key="check"
+												visible="{= (${Payments>/CK} &amp;&amp; ${CheckOutView>/Order/HdrEditFlags/results/0/AffirmAuth} !== 'X') ? true : false}">
+												<VBox fitContainer="true" justifyContent="Center" alignItems="Center" alignContent="Center" visible="{Payments>/CK}">
+													<HBox>
+														<VBox class="sapUiSmallMargin">
+															<Label text="Check Type"/>
+															<HBox class="sapUiSmallMarginTop">
+																<!--code commented by vijay 31-08-2019-->
+																<!--<Select id="idCheckType" items="{path:'CheckOutView>/AllowedPaymentsSet', filters : [{ path : 'Zcctyp', operator : 'EQ', value1 : 'CK'}]}"-->
+																<!--	class="customDrpdwn" forceSelection="false" selectedKey="{Payments>/CheckType}">-->
+																<!--	<core:Item key="{CheckOutView>Ccins}" text="{CheckOutView>PayDesc}"/>-->
+																<!--</Select>-->
+																<!--code commented by vijay 31-08-2019-->
+																<!--new code start here 31-08-2019-->
+																<!--<Link text="{= ${CheckOutView>/link/CheckDesc} === '' ? 'select' : ${CheckOutView>/link/CheckDesc} }" class="customLink" emphasized="true"-->
+																<!--	press="openCheckDialog"/>-->
+																<!--<core:Icon src="sap-icon://arrow-down" press="openCheckDialog" class="customLinkIcon" color="#d4281c"/>-->
+																<!--new code end here 31-08-2019-->
+																<!--<SelectforceSelection="false" class="customDrpdwn" selectedKey="{Payments>/CheckType}">-->
+																<!--	<core:Item key="CHKE" text="Electronic Check"/>-->
+																<!--	<core:Item key="CHKM" text="Cashier’s Check / MO"/>-->
+																<!--	<core:Item key="CHKP" text="Paper Check"/>-->
+																<!--	<core:Item key="CHKT" text="Traveler’s Check"/>-->
+																<!--</Select>-->
+																<Text text="eCheck"/>
+															</HBox>
+														</VBox>
+														<VBox class="sapUiSmallMargin">
+															<Label text="Amount"/>
+															<HBox>
+																<Input id="idCheckAmount" value="$ {path :'globalDataModel>/List',formatter:'.handleTotal'}" enabled="false"></Input>
+																<Button class="sapUiSmallMarginBegin redBoBsButton" width="8rem" text="Apply Full" press="onApplyFull"/>
+															</HBox>
+														</VBox>
+													</HBox>
+												</VBox>
+											</IconTabFilter>
+											<!--visible="{= ${Payments>/GC} === true || ${Payments>/GV} === true }"-->
+											<IconTabFilter text="Bob's Gift Card/Voucher" visible="false">
+												<VBox fitContainer="true" justifyContent="Start" alignItems="Start" alignContent="Start">
+													<HBox visible="{Payments>/GC}">
+														<!--<VBox class="sapUiSmallMargin">-->
+														<!--	<Label text=" Gift Card Type "/>-->
+														<!--	<HBox>-->
+														<!--		<Select id="idGiftCardType"-->
+														<!--			items="{path:'CheckOutView>/AllowedPaymentsSet', filters : [{ path : 'Zcctyp', operator : 'EQ', value1 : 'GC'}]}" class="customDrpdwn"-->
+														<!--			forceSelection="false" selectedKey="{Payments>/GCCcins}">-->
+														<!--			<core:Item key="{CheckOutView>Ccins}" text="{CheckOutView>PayDesc}"/>-->
+														<!--		</Select>-->
+														<!--	</HBox>-->
+														<!--</VBox>-->
+														<VBox class="sapUiSmallMargin">
+															<Label text=" Gift Card Number "/>
+															<HBox>
+																<Input id="idGiftCardNumber" width="12rem" value="{Payments>/GiftCardNumber}" maxLength="19" liveChange="giftCardNoValidation"></Input>
+															</HBox>
+														</VBox>
+														<VBox class="sapUiSmallMargin">
+															<Label text="Amount"/>
+															<HBox>
+																<Input id="idGiftCardAmount" value="{Payments>/GiftCardAmount}"></Input>
+																<Button class="sapUiSmallMarginBegin redBoBsButton" width="6rem" text="Apply" press="ApplyGiftCard"/>
+																<Button class="sapUiSmallMarginBegin redBoBsButton" width="7rem" text="Apply Full" press="ApplyGiftCardFull"/>
+															</HBox>
+														</VBox>
+													</HBox>
+													<Label visible="{CheckOutView>/GiftCardBalance}" text="{CheckOutView>/GiftCardValueText}" class="giftCardColor"/>
+													<core:InvisibleText id="idGiftValue"></core:InvisibleText>
+													<!--SR 49793 - chornigold - add new voucher payment - 11/23/2020-->
+													<HBox visible="{Payments>/GV}">
+														<VBox class="sapUiSmallMargin">
+															<Label text=" Goof Voucher "/>
+															<HBox>
+																<Input id="idVoucherNumber" width="12rem" value="{Payments>/VoucherNumber}" liveChange="onGVChange"></Input>
+															</HBox>
+														</VBox>
+														<VBox class="sapUiSmallMargin">
+															<Label text="Amount"/>
+															<HBox>
+																<Input id="idVoucherAmount" value="{Payments>/VoucherAmount}"></Input>
+																<Button class="sapUiSmallMarginBegin redBoBsButton" width="6rem" text="Apply" press="ApplyVoucher"/>
+															</HBox>
+														</VBox>
+													</HBox>
+												</VBox>
+											</IconTabFilter>
+											<!--visible="{Payments>/SC/}"-->
+											<IconTabFilter text="Store Credit" key="SC" visible="false">
+												<VBox visible="{Payments>/SC/}" fitContainer="true" justifyContent="Center" alignItems="Center" alignContent="Center">
+													<Table class="tableBorder" width="100%">
+														<columns>
+															<Column vAlign="Middle" width="20%">
+																<Text text="STORE CREDIT"/>
+															</Column>
+															<Column hAlign="Right" vAlign="Middle" width="20%">
+																<Text text="BALANCE"/>
+															</Column>
+															<Column hAlign="Center" vAlign="Middle" width="20%">
+																<Text text="AMOUNT"/>
+															</Column>
+															<Column hAlign="Center" vAlign="Middle" width="40%"/>
+															<!--<Column hAlign="Center" vAlign="Middle" width="7rem"></Column>-->
+															<!--<Column hAlign="Center" vAlign="Middle" width="20%"></Column>-->
+														</columns>
+														<items>
+															<ColumnListItem>
+																<cells>
+																	<!--<ObjectIdentifier title="{path:'data>/stackedCustomer/SCAvailableCredit',formatter:'.formatter.strCreditDesc'}"/>-->
+																	<ObjectIdentifier title="{path:'CheckOutView>/allowedSC',formatter:'.formatter.strCreditDesc'}"/>
+																	<!--commented by vijay-->
+																	<!--<Text-->
+																	<!--	text="$ {path:'Payments>/SCAvailableCredit', type:'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}"/>-->
+																	<!--,formatter:'.formatter.strCredit-->
+																	<!--<Text text="${path:'data>/stackedCustomer/SCAvailableCredit',formatter:'.formatter.strCredit'}"/>-->
+																	<Text text="${path:'CheckOutView>/allowedSC',formatter:'.formatter.strCredit'}"/>
+																	<VBox width="100%">
+																		<Input id="strCredit" value="{Payments>/SCAmount}" textAlign="Right"/>
+																	</VBox>
+																	<!--SR 150530 - CUAR Interim fix - chornigold - 8/17/2022-->
+																	<HBox alignItems="Center">
+																		<Button id="addSC" press="addPaymentSC" width="5rem" class="sapUiSmallMarginBegin redBoBsButton" text="Apply"/>
+																		<Button id="addFullSC" press="addFullPaymentSC" width="7rem" text="Apply Full" class="sapUiSmallMarginBegin redBoBsButton"/>
+																		<core:Icon id="recalcuateSCIcon" src="sap-icon://synchronize" press="recalculateSC" class="sapUiSmallMarginBegin capUiSmallMarginTop"
+																			visible="false" tooltip="Refresh Store Credit"/>
+																	</HBox>
+																</cells>
+															</ColumnListItem>
+														</items>
+													</Table>
+												</VBox>
+											</IconTabFilter>
+										</items>
+									</IconTabBar>
+									<layoutData>
+										<FlexItemData growFactor="3"/>
+									</layoutData>
+								</VBox>
+								<VBox width="40%" visible="false">
+									<VBox class="onesolidblkbrdr sapUiSmallMargin">
+										<HBox class="sapUiSmallMargin" alignItems="Start" justifyContent="SpaceBetween">
+											<Text text="Order Total:" class="boldFont"></Text>
+											<Text text="$ {path :'globalDataModel>/List',formatter:'.handleSubTotal'}"></Text>
+										</HBox>
+										<HBox class="sapUiSmallMargin" alignItems="Start" justifyContent="SpaceBetween">
+											<Text text="Tax:" class="boldFont"></Text>
+											<!--SR 155235 -ROP enhancements added '-' and redText class - chornigold - 4/5/2023 -->
+											<Text text="$ {path :'globalDataModel>/List',formatter:'.handleTaxTotal'}"></Text>
+										</HBox>
+										<HBox class="sapUiSmallMargin bordertop" alignItems="Start" justifyContent="SpaceBetween">
+											<Text text="Balance Due:" class="boldFont"></Text>
+											<Text text="$ {parts: [{ path:'globalDataModel>/List'},{ path:'globalDataModel>/paidFull'}],formatter:'.handleTotal'}"></Text>
+										</HBox>
+									</VBox>
+									<VBox class="sapUiSmallMargin" visible="false">
+										<Table class="checkout-associate-table onesolidblkbrdr" items="{Payments>/AppliedList/}">
+											<columns>
+												<Column width="5%">
+													<Text text=""/>
+												</Column>
+												<Column vAlign="Middle" width="32%">
+													<Text text="METHOD OF PAYMENT"/>
+												</Column>
+												<Column hAlign="Left" vAlign="Middle" width="28%">
+													<Text text="DATE"/>
+												</Column>
+												<Column hAlign="Right" vAlign="Middle" width="25%">
+													<Text text="AMT."/>
+												</Column>
+												<Column hAlign="Center" vAlign="Middle" width="10%"></Column>
+											</columns>
+											<items>
+												<ColumnListItem class="sapUiNoContentPadding">
+													<cells>
+														<HBox>
+															<core:Icon visible="{= ${Payments>CcReact} === 'A' ? true : false}" src="sap-icon://circle-task-2" press="getSubitems"
+																class="sapUiTinyMarginEnd" color="#2b7c2b"/>
+															<core:Icon visible="{= ${Payments>CcReact} === 'C' ? true : false}" src="sap-icon://circle-task-2" press="getSubitems"
+																class="sapUiTinyMarginEnd" color="#bb0000"/>
+															<core:Icon visible="{= ${Payments>CcReact} === 'B' ? true : false}" src="sap-icon://circle-task-2" press="getSubitems"
+																class="sapUiTinyMarginEnd" color="#bb0000"/>
+														</HBox>
+														<!--Suman: 189622 BobSuite - Payment text change -->
+														<Text class="smallerText" text="{ parts: [{path: 'Payments>MoP'},{path: 'Payments>CardNumber'}],formatter: '.formatter.formatCardNumber'}"/>
+														<!--<Text class="smallerText" text="{Payments>MoP} {= ${Payments>CardNumber} !== '' ? '('+${Payments>CardNumber}+')': ''}"/>-->
+														<Text class="smallerText"
+															text="{path:'Payments>Date',formatter:'.formatter.ccdate', type:'sap.ui.model.type.Date',formatOptions: { pattern: 'yyyy-MM-dd' , UTC: true}}"/>
+														<Text class="smallerText"
+															text="$ {path:'Payments>Amount', type:'sap.ui.model.type.Float', formatOptions: { minFractionDigits: 2, maxFractionDigits: 2 }}"/>
+														<core:Icon visible="{Payments>Deletable}" hoverColor="#f00" src="sap-icon://delete" press="deletePayment"/>
+													</cells>
+												</ColumnListItem>
+											</items>
+										</Table>
+									</VBox>
+									<layoutData>
+										<FlexItemData growFactor="1"/>
+									</layoutData>
+								</VBox>
+							</HBox>
+						</IconTabFilter>
+					</items>
+				</IconTabBar>
+				<!--<core:Icon visible="false" id="NotesHomeButton" class="floatR sapUiIconFloat" press="GoTop" color="#FFF" src="sap-icon://arrow-top"/>-->
+			</VBox>
+			<!--	<Panel id="idPanel" visible="true" height="1px"></Panel>-->
+			<!--</ScrollContainer>-->
+			<footer>
+				<Toolbar class="whitePageFooter">
+					<Button text="Back" class="redBoBsButton prevbutton sapUiLargeMarginBegin" enabled="{CheckOutView>/EnableControls}"
+						visible="{CheckOutView>/ShowBackButton}" press="onBackPress"></Button>
+					<Button text="Cancel" id="idCancelOrder" class="redBorderButton sapUiSmallMarginBegin" visible="false" press="onCancelPress"/>
+					<ToolbarSpacer/>
+					<Button text="Next" class="nextbutton redBoBsButton sapUiLargeMarginEnd" enabled="{CheckOutView>/EnableControls}"
+						visible="{CheckOutView>/ShowNextButton}" press="onNextPress"></Button>
+					<Button id="submitOrder" text="Submit Order" class="redBoBsButton sapUiSmallMarginEnd" enabled="{globalDataModel>/paidFull}"
+						visible="{CheckOutView>/ShowSubmitButton}" press="onSubmitPress"></Button>
+				</Toolbar>
+			</footer>
+		</Page>
+	</mvc:View>

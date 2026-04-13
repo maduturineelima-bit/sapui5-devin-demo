@@ -1,0 +1,9 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" controllerName="com.bobs.BobBazaar.controller.App" xmlns="sap.m" xmlns:tnt="sap.tnt"
+	xmlns:core="sap.ui.core" height="100%" displayBlock="true">
+	<App id="app" busy="{appView>/busy}" busyIndicatorDelay="{appView>/delay}">
+		
+	</App>
+	<!--<core:Icon id="screenPopBobs" class="floatMain sapUiIconFloat screenpopIcon agentstatusUnknown" tooltip="Agent Status Unknown" press="onScreenPopOpen" color="#FFF" />-->
+
+
+</mvc:View>
